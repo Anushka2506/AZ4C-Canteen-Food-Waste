@@ -8,9 +8,15 @@ The data covers 2026-07-09 to 2026-09-09 (63 calendar days). Across the full per
 
 I held out the last 7 days (2026-09-03 to 2026-09-09) and trained only on earlier dates. I measured MAE across every held-out date and item; lower is better.
 
-| Method | How it works, in one line | MAE on hidden week |
-| --- | --- | ---:|
-| Last week's same weekday | Forecast each day using the quantity on the same weekday one week earlier. | 4.653 |\n| Same-weekday average (last 4) | Average up to the last four earlier dates with the same weekday. | 3.673 |\n| Trailing 7-day moving average | Average each item's total over the previous seven calendar days. | 4.531 |\n
+## 2. The methods I compared
+
+I held out the last 7 days (2026-09-03 to 2026-09-09) and trained only on earlier dates. I measured MAE across every held-out date and item; lower is better.
+
+| **Method** | **How it works, in one line** | **MAE on hidden week** |
+|---|---|---:|
+| Last week's same weekday | Forecast each day using the quantity on the same weekday one week earlier. | 4.653 |
+| Same-weekday average (last 4) | Forecast each day using the average quantity from the last 4 occurrences of that weekday. | 3.673 |
+| Trailing 7-day average | Forecast each day using the average quantity from the previous 7 days. | 4.531 |
 ## 3. What I chose and why
 
 I chose **Same-weekday average (last 4)** because it had the lowest MAE (3.673) on the held-out week. It is also simple to explain and uses only past orders.

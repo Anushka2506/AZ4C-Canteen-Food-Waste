@@ -1,0 +1,6 @@
+canteen.db
+data/orders.csv
+data/menu.csv
+__pycache__/
+.pytest_cache/
+*.pyc
